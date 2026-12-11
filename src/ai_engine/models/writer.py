@@ -152,7 +152,7 @@ class WriterModel(nn.Module):
         final_logits = self._mask_inactive_vocab(final_logits, active_vocab_size)
         return final_logits, stop_logit, float(p_lexicon.item())
 
-    @torch.no_grad()
+    @torch.inference_mode()
     def generate(
         self,
         input_ids: torch.Tensor,

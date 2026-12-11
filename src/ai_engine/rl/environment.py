@@ -150,12 +150,13 @@ class AlternatingCurriculumManager:
         ids = self.tokenizer.encode(text, add_special_tokens=True, max_length=max_length)
         return torch.tensor([ids], dtype=torch.long)
 
-    def save_to_disk(self):
+    def save_to_disk(self, save_weights: bool = True):
         try:
             STORAGE_DIR.mkdir(parents=True, exist_ok=True)
             self.tokenizer.save(STORAGE_DIR / "vocab.json")
-            torch.save(self.writer_model.state_dict(), STORAGE_DIR / "writer_latest.pt")
-            torch.save(self.detector_model.state_dict(), STORAGE_DIR / "detector_latest.pt")
+            if save_weights:
+                torch.save(self.writer_model.state_dict(), STORAGE_DIR / "writer_latest.pt")
+                torch.save(self.detector_model.state_dict(), STORAGE_DIR / "detector_latest.pt")
 
             state_payload = {
                 "engine_version": "dynamic-grpo-v2",

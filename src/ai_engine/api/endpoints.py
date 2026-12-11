@@ -52,7 +52,7 @@ def observe_and_record_human_text(text: str) -> List[str]:
         human_token_counts[int(tid)] += 1
 
     if newly_promoted or word_ids:
-        curriculum.save_to_disk()
+        curriculum.save_to_disk(save_weights=bool(newly_promoted))
 
     return added_words
 
@@ -127,14 +127,15 @@ async def interact_with_writer(request: ChatRequest):
         cnt for tid, cnt in top_items if tid < tokenizer.active_vocab_size
     ]
 
-    output_ids, copied_count = writer_model.generate(
-        input_ids,
-        max_new_tokens=8,
-        lexicon_token_ids=lex_ids,
-        lexicon_counts=lex_counts,
-        use_human_lexicon=request.use_context_copy and bool(lex_ids),
-        active_vocab_size=tokenizer.active_vocab_size,
-    )
+    with torch.inference_mode():
+        output_ids, copied_count = writer_model.generate(
+            input_ids,
+            max_new_tokens=8,
+            lexicon_token_ids=lex_ids,
+            lexicon_counts=lex_counts,
+            use_human_lexicon=request.use_context_copy and bool(lex_ids),
+            active_vocab_size=tokenizer.active_vocab_size,
+        )
 
     new_tokens = output_ids[0, input_ids.shape[1] :].tolist()
     generated_text = tokenizer.decode(new_tokens, skip_special_tokens=True)
@@ -177,7 +178,7 @@ async def guess_sender(request: GuessRequest):
     )
 
     guesser_model.eval()
-    with torch.no_grad():
+    with torch.inference_mode():
         human_prob_t, stop_prob_t = guesser_model.evaluate(
             input_ids, turn_ratio=turn_ratio
         )
