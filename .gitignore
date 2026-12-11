@@ -8,3 +8,10 @@ vendor/
 .idea/
 .vscode/
 *.log
+
+# Python / AI Engine runtime artifacts (keep seed_storage/ tracked)
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+src/ai_engine/storage/
