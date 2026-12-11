@@ -127,7 +127,7 @@ async def interact_with_writer(request: ChatRequest):
         cnt for tid, cnt in top_items if tid < tokenizer.active_vocab_size
     ]
 
-    with torch.inference_mode():
+    with torch.no_grad():
         output_ids, copied_count = writer_model.generate(
             input_ids,
             max_new_tokens=8,
@@ -178,7 +178,7 @@ async def guess_sender(request: GuessRequest):
     )
 
     guesser_model.eval()
-    with torch.inference_mode():
+    with torch.no_grad():
         human_prob_t, stop_prob_t = guesser_model.evaluate(
             input_ids, turn_ratio=turn_ratio
         )
