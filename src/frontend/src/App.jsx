@@ -8,7 +8,6 @@ import AdminLogin from "./components/AdminLogin";
 
 function App() {
   const [currentView, setCurrentView] = useState("landing");
-  const [challengeInitialMode, setChallengeInitialMode] = useState(null);
   const [adminToken, setAdminToken] = useState(null);
   const [isDark, setIsDark] = useState(() => {
     return localStorage.getItem("theme") === "dark";
@@ -59,11 +58,7 @@ function App() {
       case "challenge":
         return (
           <AbsherChallenge
-            initialMode={challengeInitialMode}
-            onBack={() => {
-              setChallengeInitialMode(null);
-              setCurrentView("landing");
-            }}
+            onBack={() => setCurrentView("landing")}
             {...commonProps}
           />
         );
@@ -71,12 +66,7 @@ function App() {
         return (
           <AboutFaheem
             onBack={() => setCurrentView("landing")}
-            onStartChallenge={(mode = null) => {
-              setChallengeInitialMode(
-                mode === "classic" || mode === "evolution" ? mode : null
-              );
-              setCurrentView("challenge");
-            }}
+            onStartChallenge={() => setCurrentView("challenge")}
             {...commonProps}
           />
         );
@@ -99,10 +89,7 @@ function App() {
         return (
           <LandingPage
             onStartChat={() => setCurrentView("chat")}
-            onStartChallenge={() => {
-              setChallengeInitialMode(null);
-              setCurrentView("challenge");
-            }}
+            onStartChallenge={() => setCurrentView("challenge")}
             onAbout={() => setCurrentView("about")}
             onResults={() => setCurrentView("results")}
             {...commonProps}

@@ -13,12 +13,6 @@ return [
         'daily_limit' => (int) env('GEMINI_DAILY_REQUEST_LIMIT', 1000),
     ],
 
-    'ai_engine' => [
-        'url' => rtrim((string) env('AI_ENGINE_URL', 'http://127.0.0.1:8001'), '/'),
-        'timeout' => (int) env('AI_ENGINE_TIMEOUT', 60),
-        'reset_password' => (string) env('AI_ENGINE_RESET_PASSWORD', '123123'),
-    ],
-
     /*
     |--------------------------------------------------------------------------
     | Third Party Services

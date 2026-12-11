@@ -1,27 +1,32 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 
 const FaheemAvatar = ({ state = "idle", size = "md", className = "" }) => {
-  const currentImage =
-    state === "thinking"
-      ? "/assets/images/thinking.png"
-      : state === "wink"
-      ? "/assets/images/wink.png"
-      : "/assets/images/idle.png";
+  const [currentImage, setCurrentImage] = useState("/assets/images/idle.png");
+
+  useEffect(() => {
+    switch (state) {
+      case "thinking":
+        setCurrentImage("/assets/images/thinking.png");
+        break;
+      case "wink":
+        setCurrentImage("/assets/images/wink.png");
+        break;
+      default:
+        setCurrentImage("/assets/images/idle.png");
+    }
+  }, [state]);
 
   const sizeClasses = {
-    xs: "w-10 h-10 border-2",
-    sm: "w-12 h-12 border-2",
-    md: "w-24 h-24 border-4",
-    lg: "w-48 h-48 border-4",
-    xl: "w-64 h-64 border-4",
+    sm: "w-12 h-12",
+    md: "w-24 h-24",
+    lg: "w-48 h-48",
+    xl: "w-64 h-64",
   };
 
   return (
-    <div className={`relative shrink-0 ${className}`}>
+    <div className={`relative ${className}`}>
       <div
-        className={`${
-          sizeClasses[size] || sizeClasses.sm
-        } rounded-full overflow-hidden border-absher-green shadow-md bg-white transition-all duration-300 flex items-center justify-center`}
+        className={`${sizeClasses[size]} rounded-full overflow-hidden border-4 border-absher-green shadow-lg bg-white transition-all duration-300 flex items-center justify-center`}
       >
         <img
           src={currentImage}
